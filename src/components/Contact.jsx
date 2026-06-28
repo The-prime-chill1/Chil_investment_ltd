@@ -10,7 +10,6 @@ import {
 // ── EmailJS config ──────────────────────────────────────────
 const EJS_SERVICE  = 'chil_investment_ltd';
 const EJS_TEMPLATE = 'template_ng1uh2h';
-// Public key pulled from env; fallback for dev
 const EJS_KEY      = import.meta.env.VITE_EMAILJS_KEY || '53pRO7IlSllzqoRwm';
 
 const INTERESTS = [
@@ -98,15 +97,29 @@ export default function Contact() {
     setStatus('sending');
     setErrMsg('');
 
+    // ✅ Get current date/time
+    const now = new Date();
+    const dateTime = now.toLocaleString('en-NG', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+      timeZone: 'Africa/Lagos'
+    });
+
+    // ✅ FIXED: Use EXACT variable names that match your template
     const templateParams = {
-      from_name:    form.name,
-      from_phone:   form.phone,
-      from_email:   form.email,
-      interest:     form.interest,
-      message:      form.message,
-      to_name:      'CHIL Investment Ltd',
-      reply_to:     form.email,
+      name: form.name,        // ✅ Matches {{name}} in template
+      phone: form.phone,      // ✅ Matches {{phone}} in template
+      email: form.email,      // ✅ Matches {{email}} in template
+      title: form.interest,   // ✅ Matches {{title}} in template
+      message: form.message,  // ✅ Matches {{message}} in template
+      time: dateTime,         // ✅ Matches {{time}} in template
     };
+
+    console.log('📤 Sending:', templateParams); // Debug
 
     try {
       await emailjs.send(EJS_SERVICE, EJS_TEMPLATE, templateParams, EJS_KEY);
@@ -118,6 +131,8 @@ export default function Contact() {
       setStatus('error');
     }
   };
+
+  // ... rest of your component (the JSX remains the same) ...
 
   return (
     <section id="contact" className="section"
