@@ -1,16 +1,32 @@
-# React + Vite
+# CHIL INVESTMENT LTD
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Real estate and property investment site with six scroll-driven 3D chapters, a searchable portfolio, estate pages and an inspection enquiry flow.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.12+ (`.env` is not required).
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run build
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+With the development server running on port 5173, run `npm run test:browser`. To use another URL or Chrome installation, set `VITE_DEV_URL` or `CHROME_PATH` respectively.
 
-## Expanding the Oxlint configuration
+## Business content
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Listing data comes from the company’s previous website. Keep published asking prices, per-unit labels, and availability current in `src/data/index.js`. Contact details and chapter copy live in `src/data/site.js`.
+- Replace concepts with company-authorised site photography when available. Obtain approval for testimonials and confirm project stages, plot dimensions and amenities before publishing them. Do not add unverified performance or return claims.
+- Contact and inspection forms prepare a WhatsApp or email message. They do not store submissions or reserve appointments. The team confirms appointments directly.
+
+## Visual assets
+
+`public/logo.jpeg` and `public/founder.jpeg` are reused from the company’s previous site. The 3D models, materials, and renders were authored for this site. The images in `public/visuals` are not photographs of any listed property.
+
+To regenerate the optimised WebP renders, start Vite and run `npm run render:visuals` with Chrome installed. The render workshop (`visuals.html`) is development-only and not part of the Vite production entry.
+
+## Hosting
+
+Deploy `dist` to Vercel using the Vite preset. `vercel.json` supports direct navigation and refresh on React Router routes.

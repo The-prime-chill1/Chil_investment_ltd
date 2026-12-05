@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chil-investment-ltd.vercel.app/sitemap.xml
