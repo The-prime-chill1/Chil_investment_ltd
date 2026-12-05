@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer, Header } from './components/site/Layout.jsx';
+import ChatLauncher from './components/site/ChatLauncher.jsx';
 import { company, concepts, developments, properties } from './data/site.js';
 import './styles/base.css';
 import './styles/story.css';
@@ -17,6 +18,7 @@ const Projects = lazy(() => import('./pages/Company.jsx').then(module => ({ defa
 const Contact = lazy(() => import('./pages/Contact.jsx'));
 const Policies = lazy(() => import('./pages/Policies.jsx'));
 const News = lazy(() => import('./pages/News.jsx'));
+const Reviews = lazy(() => import('./pages/Reviews.jsx'));
 
 const metadata = {
   '/': ['Smart Investment. Great ROI.', 'Discover real estate and property investment opportunities across Lagos, Ogun and Oyo.', concepts.opening],
@@ -26,6 +28,7 @@ const metadata = {
   '/projects': ['Projects & Developments', 'Explore the CHIL estate portfolio in Ibadan and Epe.', concepts.estate],
   '/contact': ['Contact & Inspections', 'Contact CHIL INVESTMENT LTD or request an inspection. Find our Lagos and Ibadan offices.', concepts.opening],
   '/news': ['News & Updates', 'Read company announcements, milestones and current offers from CHIL INVESTMENT LTD.', concepts.land],
+  '/reviews': ['Client Reviews', 'Read published client reviews or submit feedback about your experience with CHIL INVESTMENT LTD.', concepts.opening],
   '/privacy-policy': ['Privacy Policy', 'Learn how CHIL INVESTMENT LTD handles website enquiries, inspections and personal information.', concepts.opening],
   '/terms-of-use': ['Terms of Use', 'Learn how to use CHIL INVESTMENT LTD property listings, concept visuals and inspection enquiry tools.', concepts.opening],
 };
@@ -78,6 +81,7 @@ function Site() {
             <Route path="/projects/:slug" element={<Details project />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/news" element={<News />} />
+            <Route path="/reviews" element={<Reviews />} />
             <Route path="/privacy-policy" element={<Policies type="privacy" />} />
             <Route path="/terms-of-use" element={<Policies type="terms" />} />
             <Route path="*" element={<Missing />} />
@@ -86,6 +90,7 @@ function Site() {
       </Suspense>
     </main>
     <Footer />
+    <ChatLauncher />
   </>;
 }
 

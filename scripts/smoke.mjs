@@ -132,6 +132,17 @@ await withBrowser(async browser => {
     await until(`document.querySelector('.enquiry-panel h2')?.textContent === 'Ask about the farmland offer'`, 'Promotion enquiry');
   }
 
+  await open('/reviews');
+  assert.equal(await evaluate(`document.querySelectorAll('.client-review small').length`), 6);
+  assert.match(await evaluate(`document.querySelector('#published-1').textContent`), /Adebayo Okonkwo/);
+  assert.equal(await evaluate(`document.querySelector('#main-navigation a[href="/reviews"]')`), null);
+  await evaluate(`document.querySelector('.chat-launcher').click()`);
+  await until(`Boolean(document.querySelector('.chat-suggestions button'))`, 'Chat launcher');
+  await evaluate(`document.querySelector('.chat-suggestions button').click()`);
+  await until(`document.querySelector('.chat-log a')?.textContent === 'Request an inspection'`, 'Chat FAQ and inspection link');
+  await evaluate(`document.querySelector('#chat-input').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+  await until(`document.querySelector('.chat-launcher').getAttribute('aria-expanded') === 'false'`, 'Keyboard chat closure');
+
   for (const [path, phrase] of [['/about', 'Grounded in land'], ['/investments', 'Invest with intention'], ['/projects', 'From a plan'], ['/projects/porch-estate', 'Porch Estate'], ['/terms-of-use', 'Terms of Use'], ['/missing-route', 'couldn’t find']]) {
     await open(path);
     assert.match(await evaluate('document.querySelector("main h1").textContent'), new RegExp(phrase));
@@ -157,6 +168,8 @@ await withBrowser(async browser => {
   await capture('home-mobile');
   await evaluate('document.getElementById("menu-toggle").click()');
   assert.equal(await evaluate('document.getElementById("menu-toggle").getAttribute("aria-expanded")'), 'true');
+  assert.equal(await evaluate(`document.querySelectorAll('#main-navigation > a').length`), 5);
+  await capture('mobile-menu');
   await evaluate(`document.querySelector('#main-navigation a[href="/properties"]').click()`);
   await until('location.pathname === "/properties" && Boolean(document.querySelector(".filters"))', 'Mobile navigation');
   await noOverflow();
@@ -172,6 +185,9 @@ await withBrowser(async browser => {
   await noOverflow();
   await evaluate(`document.querySelector('.farmland-offer').scrollIntoView()`);
   await capture('news-mobile');
+  await open('/reviews#write-review');
+  await noOverflow();
+  await capture('reviews-mobile');
   await send('Emulation.setEmulatedMedia', { features: [] });
   await open('/');
   await until('Boolean(document.querySelector(".story--stills"))', 'No-WebGL fallback');

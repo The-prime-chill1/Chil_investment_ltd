@@ -13,7 +13,7 @@ npm run lint
 npm run build
 ```
 
-With the development server running on port 5173, run `npm run test:browser`. To use another URL or Chrome installation, set `VITE_DEV_URL` or `CHROME_PATH` respectively.
+With the development server running on port 5173, run `npm run test:browser`. To use another URL or Chrome installation, set `VITE_DEV_URL` or `CHROME_PATH` respectively. Run `npm run test:server` to test the API with stubbed service responses.
 
 ## Business content
 
@@ -34,3 +34,8 @@ To regenerate the optimised WebP renders, start Vite and run `npm run render:vis
 ## Hosting
 
 Deploy `dist` to Vercel using the Vite preset. `vercel.json` supports direct navigation and refresh on React Router routes.
+
+The `api/` routes are Vercel Functions and also run in Vite development and preview. Configure the following as server-only variables in Vercel and redeploy, or set them in the ignored `.env` file for local development. Never prefix these variables with `VITE_`.
+
+- **Public reviews:** Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for an Upstash Redis database. Vercel integrations that provide `KV_REST_API_URL` and `KV_REST_API_TOKEN` also work. Reviews publish immediately and are visible across devices once storage is connected. Without storage, the site shows the previously published excerpts and links to private feedback. To remove a reported live review, find its exact entry using the review ID in the Redis list `{chil-reviews}:published` and remove that entry with `LREM`.
+- **AI answers:** Set `OPENAI_API_KEY`. `OPENAI_CHAT_MODEL` is optional. Known answers and contact links work without a key. Use a dedicated provider project and enforce an external abuse and spending limit before enabling unrestricted access; the in-process API limit applies per instance.

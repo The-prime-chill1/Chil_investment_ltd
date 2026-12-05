@@ -28,7 +28,7 @@
 .story-chapter__copy .action--outline:hover, .story__rooms .action--outline:hover { background: var(--chalk); }
 .story__continue { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; margin-top: .4rem; color: var(--chalk); font-size: .78rem; font-weight: 700; text-decoration: underline; text-underline-offset: .23rem; }
 .story__continue:hover { color: #efd6a9; }
-.story__controls { position: absolute; z-index: 1; inset: auto 0 2.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .7rem; font-weight: 700; letter-spacing: .055em; }
+.story__controls { position: absolute; z-index: 1; inset: auto 0 3.7rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .7rem; font-weight: 700; letter-spacing: .055em; }
 .story__controls > div { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
 .story__controls a, .story__controls button { min-height: 2.65rem; display: inline-flex; align-items: center; gap: .4rem; }
 .story__controls a:hover, .story__controls button:hover { color: #efd6a9; }
@@ -53,7 +53,7 @@
   .story-chapter--5 h2 { font-size: clamp(2.5rem, 9vw, 4.5rem); }
   .story-chapter__copy > p:not(.kicker) { margin-block: 1.15rem; }
   .story-chapter__copy .actions { margin-top: 1.2rem; }
-  .story__controls { bottom: 2rem; gap: .55rem; font-size: .65rem; }
+  .story__controls { bottom: 3.9rem; gap: .55rem; font-size: .65rem; }
   .story__controls > div { justify-content: end; }
   .story__controls > div a, .story__controls button { min-height: 1.6rem; }
   .story__hud { bottom: .55rem; }

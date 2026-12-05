@@ -42,7 +42,7 @@ export default function Home() {
       <div className="index-list">{[developments[0], developments[2], developments[3]].map((project, index) => <Action to={`/projects/${project.slug}`} key={project.id} variant="row" arrow={false}><small>0{index + 1}</small><strong>{project.name}</strong><span>{project.location}</span><RiArrowRightUpLine aria-hidden="true" /></Action>)}</div>
     </div></section>
     <section className="section shell"><div className="editorial-intro"><div><Kicker>06 / Where we work</Kicker><h2>Rooted in <em>South West Nigeria.</em></h2></div><div className="region-list">{company.regions.map(region => <p key={region}><RiMapPin2Line aria-hidden="true" />{region}</p>)}<Action to="/contact#offices" variant="text">Find our offices</Action></div></div></section>
-    <section className="section shell section--line"><div className="editorial-intro"><div><Kicker>07 / Client testimonials</Kicker><h2>From our <em>clients.</em></h2></div><p className="lead">Approved client testimonials are not yet available.</p></div></section>
+    <section className="section shell section--line"><div className="editorial-intro"><div><Kicker>07 / Client reviews</Kicker><h2>From our <em>clients.</em></h2></div><div><p className="lead">Read published client reviews or share your own experience with CHIL.</p><Action to="/reviews" variant="border">Visit the reviews page</Action></div></div></section>
     <section className="section section--washed"><div className="shell faq"><div><Kicker>08 / FAQ</Kicker><h2>Good questions <em>to ask.</em></h2></div><div>{questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
     <ContactBanner />
   </>;

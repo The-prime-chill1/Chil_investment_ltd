@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "render:visuals": "node scripts/render-visuals.mjs",
     "test:browser": "node scripts/smoke.mjs",
+    "test:server": "node --test scripts/api.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
