@@ -3,6 +3,10 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { withBrowser } from './render-visuals.mjs';
+import { isCoronationOfferOpen } from '../src/data/promotions.js';
+
+assert.equal(isCoronationOfferOpen(Date.parse('2027-04-01T23:59:59+01:00')), true);
+assert.equal(isCoronationOfferOpen(Date.parse('2027-04-02T00:00:00+01:00')), false);
 
 const screenshots = process.env.SMOKE_SCREENSHOTS;
 if (screenshots) await mkdir(screenshots, { recursive: true });
@@ -50,12 +54,22 @@ await withBrowser(async browser => {
   await capture('home-interior');
   await evaluate('document.getElementById("chapter-6").scrollIntoView()');
   await until('document.querySelector(".story__hud span").textContent.startsWith("06")', 'Final chapter');
+  await evaluate('window.scrollBy(0, innerHeight * 0.28)');
+  await until(`(() => { const rect = document.querySelector('#chapter-6 h2').getBoundingClientRect(); return rect.top >= 0 && rect.bottom <= innerHeight; })()`, 'Final headline remains visible during the hold');
+  await capture('home-final');
+  await evaluate(`window.scrollTo(0, scrollY + document.querySelector('.story').getBoundingClientRect().bottom - innerHeight * .5)`);
+  await until(`(() => { const edge = document.querySelector('.story').getBoundingClientRect().bottom; return edge > 0 && edge < innerHeight && document.querySelector('.story__stage').getBoundingClientRect().bottom <= edge + 1; })()`, '3D stage does not overlap later content');
+  await capture('home-handoff');
   await evaluate('window.scrollTo(0, 0)');
   await until('document.querySelector(".story__hud span").textContent.startsWith("01")', 'Reverse scroll');
 
   await open('/properties');
   const change = (name, value) => evaluate(`(() => { const field = [...document.querySelectorAll('.filters label')].find(node => node.textContent.startsWith(${JSON.stringify(name)})).querySelector('select'); field.value = ${JSON.stringify(value)}; field.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   await until('document.querySelectorAll(".property-card").length === 9', 'Full portfolio');
+  await evaluate(`document.querySelector('.type-filters button:nth-child(4)').click()`);
+  await until('document.querySelectorAll(".property-card").length === 2 && location.search.includes("Farmland")', 'Quick category filter');
+  await evaluate(`document.querySelector('.type-filters button').click()`);
+  await until('document.querySelectorAll(".property-card").length === 9', 'Quick category reset');
   await change('Location', 'Epe, Lagos State');
   await until('document.querySelectorAll(".property-card").length === 2', 'Location filter');
   await change('Property type', 'Premium Estate');
@@ -65,6 +79,10 @@ await withBrowser(async browser => {
   await evaluate('document.querySelector(".empty-state button").click()');
   await until('document.querySelectorAll(".property-card").length === 9', 'Reset filters');
   await capture('properties-desktop');
+  await evaluate(`(() => { const sort = document.querySelector('.results-bar select'); sort.value = 'price-desc'; sort.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await until(`document.querySelector('.property-card h3').textContent.includes('24 Acres')`, 'Price sorting');
+  await evaluate(`document.querySelector('.filters button').click()`);
+  await until(`document.querySelector('.property-card h3').textContent.includes('Oluyole')`, 'Featured ordering');
   await evaluate('document.querySelector(".property-card__image").click()');
   await until('location.pathname === "/properties/oluyole-elites-city" && Boolean(document.querySelector(".gallery__controls"))', 'Property details');
   await evaluate(`document.querySelector('[aria-label="Next image"]').click()`);
@@ -90,12 +108,31 @@ await withBrowser(async browser => {
   await until('Boolean(document.querySelector(".handoff a"))', 'Inspection handoff');
   assert.match(await evaluate('decodeURIComponent(document.querySelector(".handoff a").href)'), /Oluyole Elites City/);
   assert.match(await evaluate('document.querySelector(".handoff a[href^=mailto]").href'), /^mailto:chilinvestmentltd@gmail\.com/);
+  assert.match(await evaluate(`document.querySelector('.handoff__draft p').textContent`), /Oluyole Elites City/);
+  assert.equal(await evaluate(`document.querySelector('#enquiry-privacy a').getAttribute('href')`), '/privacy-policy#information');
   assert.equal(await evaluate('document.querySelectorAll(".contact-channels a[href^=tel]").length'), 3);
   const credit = await evaluate(`(() => { const link = document.querySelector('.footer__bottom a[target="_blank"]'); return [link.parentElement.textContent, link.getAttribute('href'), link.target, link.rel]; })()`);
   assert.deepEqual(credit, ['Built & Powered by CHILL TECH LTD', 'https://chilltechltd.com', '_blank', 'noopener noreferrer']);
   assert.equal(await evaluate(`document.querySelectorAll('.offices a[href*="google.com/maps"]').length`), 2);
+  assert.equal(await evaluate(`document.querySelectorAll('.office-map').length`), 0);
+  await evaluate(`document.querySelector('.footer__policies a').click()`);
+  await until(`location.pathname === '/privacy-policy' && document.querySelector('main h1')?.textContent === 'Privacy Policy'`, 'Footer privacy navigation');
+  assert.match(await evaluate('document.title'), /^Privacy Policy/);
+  await capture('privacy-desktop');
 
-  for (const [path, phrase] of [['/about', 'Grounded in land'], ['/investments', 'Invest with intention'], ['/projects', 'From a plan'], ['/projects/porch-estate', 'Porch Estate'], ['/missing-route', 'couldn’t find']]) {
+  await open('/news#alakufo-coronation-offer');
+  await until(`document.querySelector('.farmland-offer time')?.dateTime === '2027-04-01'`, 'Promotion deadline');
+  const offer = await evaluate(`document.querySelector('.farmland-offer').textContent`);
+  assert.match(offer, /Buy 2 acres of farmland\. Get 1 acre free/);
+  assert.match(offer, /6,000,000/);
+  assert.match(offer, /Alakufo of Akufo/);
+  assert.equal(await evaluate(`document.querySelector('.news-partner a').getAttribute('href')`), 'https://chilltechltd.com');
+  if (isCoronationOfferOpen()) {
+    await evaluate(`document.querySelector('.farmland-offer a[href*="interest="]').click()`);
+    await until(`document.querySelector('.enquiry-panel h2')?.textContent === 'Ask about the farmland offer'`, 'Promotion enquiry');
+  }
+
+  for (const [path, phrase] of [['/about', 'Grounded in land'], ['/investments', 'Invest with intention'], ['/projects', 'From a plan'], ['/projects/porch-estate', 'Porch Estate'], ['/terms-of-use', 'Terms of Use'], ['/missing-route', 'couldn’t find']]) {
     await open(path);
     assert.match(await evaluate('document.querySelector("main h1").textContent'), new RegExp(phrase));
   }
@@ -126,6 +163,15 @@ await withBrowser(async browser => {
   await open('/contact?mode=inspection#enquiry');
   await noOverflow();
   await capture('contact-mobile');
+  await open('/privacy-policy#your-rights');
+  await until('document.title.startsWith("Privacy Policy") && scrollY > 0', 'Mobile privacy deep link');
+  await noOverflow();
+  await evaluate('window.scrollTo(0, 0)');
+  await capture('privacy-mobile');
+  await open('/news');
+  await noOverflow();
+  await evaluate(`document.querySelector('.farmland-offer').scrollIntoView()`);
+  await capture('news-mobile');
   await send('Emulation.setEmulatedMedia', { features: [] });
   await open('/');
   await until('Boolean(document.querySelector(".story--stills"))', 'No-WebGL fallback');

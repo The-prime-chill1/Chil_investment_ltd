@@ -78,8 +78,9 @@ export default function Story() {
     const updateLenis = (time) => lenis?.raf(time * 1000);
     lenis?.on('scroll', ScrollTrigger.update);
     if (lenis) gsap.ticker.add(updateLenis);
+    const finalChapter = story.current.querySelector('.story-chapter--5');
     const timeline = gsap.to(progress, { current: chapters.length - 1, ease: 'none', scrollTrigger: {
-      trigger: story.current, start: 'top top', end: 'bottom bottom', scrub: 0.45,
+      trigger: story.current, start: 'top top', end: () => `+=${finalChapter.offsetTop}`, scrub: 0.45,
       onUpdate: (event) => {
         setChapter(Math.min(chapters.length - 1, Math.floor(event.progress * (chapters.length - 1) + 0.42)));
         bar.current?.style.setProperty('--progress', event.progress);
@@ -111,6 +112,7 @@ export default function Story() {
             <p>{index === 0 ? 'Discover exceptional real estate opportunities and investments built around your future.' : entry.body}</p>
             {index === 0 ? <div className="actions"><Action to="/properties" variant="light">Explore Our Properties</Action><Action to="/about" variant="outline">Discover Our Story</Action></div> : entry.links && <div className="actions">{entry.links.map(({ to, label }, linkIndex) => <Action key={to} to={to} variant={linkIndex === 0 ? 'light' : 'outline'}>{label}</Action>)}</div>}
             {fallback && entry.rooms && <div className="story__rooms actions" aria-label="Select interior concept">{entry.rooms.map(([label], roomIndex) => <button key={label} type="button" className={`action action--${roomIndex === room ? 'light' : 'outline'}`} aria-pressed={roomIndex === room} onClick={() => setRoom(roomIndex)}>{label}</button>)}</div>}
+            {index === chapters.length - 1 && <a className="story__continue" href="#discover"><RiArrowDownLine aria-hidden="true" /> Continue exploring CHIL</a>}
           </div>
           {index === 0 && <div className="story__controls">
             <a href="#chapter-2" className="story__scroll"><RiArrowDownLine aria-hidden="true" /> Scroll to explore</a>

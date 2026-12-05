@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { RiArrowRightUpLine, RiArrowRightLine, RiMapPin2Line } from 'react-icons/ri';
+import { RiArrowRightUpLine, RiArrowRightLine, RiMapPin2Line, RiWhatsappLine } from 'react-icons/ri';
 import { prices, whatsappLink } from '../../data/site.js';
 
 export function Kicker({ children }) {
@@ -42,14 +42,14 @@ export function PropertyCard({ property }) {
       <span className="image-label">Architectural concept</span>
     </Link>
     <div className="property-card__body">
-      <div className="property-card__meta"><span>{property.category}</span><span>{property.availability}</span></div>
+      <div className="property-card__meta"><span>{property.category}</span><span className="property-status" data-available={property.availability === 'Available'}>{property.availability}</span></div>
       <h3><Link to={path}>{property.name}</Link></h3>
       <p className="with-icon"><RiMapPin2Line aria-hidden="true" />{property.location}</p>
       <p>{property.description}</p>
       <p className="property-card__price">{prices.format(property.price)} <small>{property.unit}</small></p>
       <div className="property-card__actions">
-        <Action to={path} variant="text">View Details</Action>
-        <Action to={whatsappLink(`Hello CHIL INVESTMENT LTD, I would like to enquire about ${property.name} in ${property.location}. Please confirm current pricing and availability.`)} external variant="text">Enquire Now</Action>
+        <Action to={path} variant="border">View Details</Action>
+        <Action to={whatsappLink(`Hello CHIL INVESTMENT LTD, I would like to enquire about ${property.name} in ${property.location}. Please confirm current pricing and availability.`)} external variant="text" arrow={false}><RiWhatsappLine aria-hidden="true" /> Enquire Now</Action>
       </div>
     </div>
   </article>;

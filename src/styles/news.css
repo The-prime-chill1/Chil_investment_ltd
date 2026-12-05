@@ -1,0 +1,23 @@
+.news-section { padding-block: clamp(2.5rem, 5vw, 5.25rem); }
+.news-feed { display: grid; gap: clamp(1.4rem, 4vw, 3rem); }
+.news-partner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1rem, 3vw, 2.4rem); padding: clamp(1.35rem, 3vw, 2.65rem); border: 1px solid var(--line); background: var(--paper); }
+.news-partner__icon { display: grid; place-items: center; width: clamp(3.2rem, 8vw, 5.75rem); aspect-ratio: 1; border-radius: 50%; background: var(--forest); color: var(--chalk); font-size: clamp(1.35rem, 3.3vw, 2.3rem); }
+.news-partner .kicker { margin-bottom: .5rem; }
+.news-partner h2 { font-size: clamp(1.8rem, 4vw, 3.3rem); }
+.news-partner h2 + p { color: var(--muted); margin-top: .45rem; }
+.farmland-offer { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); background: var(--forest); color: var(--chalk); }
+.farmland-offer__copy { display: grid; gap: 1rem; align-content: center; padding: clamp(1.5rem, 4vw, 4.3rem); }
+.farmland-offer__copy .kicker { margin: 0; color: #f1d9ad; }
+.farmland-offer__copy .kicker > span { background: var(--copper); }
+.farmland-offer h2 { font-size: clamp(2.1rem, 4.25vw, 4.35rem); }
+.farmland-offer p:not(.kicker) { max-width: 40rem; }
+.farmland-offer__price { display: flex; align-items: baseline; gap: .2rem .6rem; flex-wrap: wrap; font-size: clamp(1.35rem, 3vw, 2.4rem); line-height: 1.2; color: #efd6a9; font-weight: 700; }
+.farmland-offer__price span { color: var(--chalk); font-size: .79rem; font-weight: 600; }
+.farmland-offer__date { display: flex; align-items: center; gap: .33rem; flex-wrap: wrap; min-height: 1.6rem; font-size: .86rem; font-weight: 700; }
+.farmland-offer__date svg { color: var(--copper); }
+.farmland-offer__note { font-size: .78rem; color: #fffbeed0; }
+.farmland-offer__visual { position: relative; min-height: 18rem; overflow: hidden; }
+.farmland-offer__visual img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.farmland-offer__visual .image-label { right: .6rem; bottom: .6rem; }
+@media (max-width: 740px) { .farmland-offer { grid-template-columns: 1fr; } .farmland-offer__visual { grid-row: 1; min-height: clamp(12rem, 48vw, 20rem); } }
+@media (max-width: 680px) { .news-partner { grid-template-columns: 1fr; } }

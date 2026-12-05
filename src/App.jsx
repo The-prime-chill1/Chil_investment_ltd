@@ -15,6 +15,8 @@ const About = lazy(() => import('./pages/Company.jsx').then(module => ({ default
 const Investments = lazy(() => import('./pages/Company.jsx').then(module => ({ default: module.Investments })));
 const Projects = lazy(() => import('./pages/Company.jsx').then(module => ({ default: module.Projects })));
 const Contact = lazy(() => import('./pages/Contact.jsx'));
+const Policies = lazy(() => import('./pages/Policies.jsx'));
+const News = lazy(() => import('./pages/News.jsx'));
 
 const metadata = {
   '/': ['Smart Investment. Great ROI.', 'Discover real estate and property investment opportunities across Lagos, Ogun and Oyo.', concepts.opening],
@@ -23,6 +25,9 @@ const metadata = {
   '/investments': ['Investment Opportunities', 'Explore land, property and development opportunities across Lagos, Ogun and Oyo.', concepts.outlook],
   '/projects': ['Projects & Developments', 'Explore the CHIL estate portfolio in Ibadan and Epe.', concepts.estate],
   '/contact': ['Contact & Inspections', 'Contact CHIL INVESTMENT LTD or request an inspection. Find our Lagos and Ibadan offices.', concepts.opening],
+  '/news': ['News & Updates', 'Read company announcements, milestones and current offers from CHIL INVESTMENT LTD.', concepts.land],
+  '/privacy-policy': ['Privacy Policy', 'Learn how CHIL INVESTMENT LTD handles website enquiries, inspections and personal information.', concepts.opening],
+  '/terms-of-use': ['Terms of Use', 'Learn how to use CHIL INVESTMENT LTD property listings, concept visuals and inspection enquiry tools.', concepts.opening],
 };
 
 function RouteMeta() {
@@ -72,6 +77,9 @@ function Site() {
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:slug" element={<Details project />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/news" element={<News />} />
+            <Route path="/privacy-policy" element={<Policies type="privacy" />} />
+            <Route path="/terms-of-use" element={<Policies type="terms" />} />
             <Route path="*" element={<Missing />} />
           </Routes>
         </motion.div>

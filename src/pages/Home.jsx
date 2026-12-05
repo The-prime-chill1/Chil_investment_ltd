@@ -1,7 +1,10 @@
 import { RiArrowRightUpLine, RiCompass3Line, RiFileList3Line, RiMapPin2Line, RiShieldCheckLine } from 'react-icons/ri';
 import Story from '../components/story/Story.jsx';
+import { PropertyTypeLinks } from '../components/site/PropertyTypes.jsx';
+import FarmlandPromo from '../components/site/FarmlandPromo.jsx';
 import { Action, ConceptImage, ContactBanner, Kicker, PropertyCard, Reveal, SectionHeading } from '../components/site/UI.jsx';
 import { company, concepts, developments, properties } from '../data/site.js';
+import { isCoronationOfferOpen } from '../data/promotions.js';
 
 const questions = [
   ['Can I inspect a property before committing?', 'Yes. Share your preferred date and property with our team. Wait for confirmation before travelling to the site.'],
@@ -24,10 +27,12 @@ export default function Home() {
     <section className="section shell" id="discover">
       <Reveal className="editorial-intro"><div><Kicker>01 / The company</Kicker><h2>Good land.<br /><em>Better decisions.</em></h2></div><div><p className="lead">CHIL INVESTMENT LTD is a real estate and property investment company serving Lagos, Ogun and Oyo.</p><p>Our vision is to make informed property ownership more accessible. Our mission is to help buyers assess land, understand what they are buying and visit it before making a decision.</p><Action to="/about" variant="text">Get to know CHIL</Action></div></Reveal>
     </section>
+    {isCoronationOfferOpen() && <section className="shell news-section" aria-label="Current offer"><FarmlandPromo teaser /></section>}
     <section className="section section--washed"><div className="shell">
       <SectionHeading label="02 / The portfolio" title={<>Featured <em>properties.</em></>}><Action to="/properties" variant="border">View all properties</Action></SectionHeading>
       <div className="property-grid">{[properties[0], properties[2], properties[3]].map(property => <Reveal key={property.id}><PropertyCard property={property} /></Reveal>)}</div>
       <p className="note">Published asking prices and availability may change. Confirm current details with our team. Images are architectural concepts, not site photographs.</p>
+      <PropertyTypeLinks />
     </div></section>
     <section className="feature"><div className="feature__image"><ConceptImage image={concepts.outlook} /><span className="image-label">Concept masterplan</span></div><div className="feature__copy"><Kicker>03 / Investments</Kicker><h2>Land with room for <em>possibility.</em></h2><p>Explore residential estate plots, agricultural land and parcels for development. Start with your intended use, budget and time horizon.</p><Action to="/investments" variant="light">Explore Investment Opportunities</Action></div></section>
     <section className="section shell"><SectionHeading label="04 / Why CHIL" title={<>What matters <em>before you buy.</em></>} />

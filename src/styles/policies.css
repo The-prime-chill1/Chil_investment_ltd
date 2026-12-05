@@ -1,0 +1,23 @@
+.policy-hero { background: var(--forest); color: var(--chalk); }
+.policy-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; padding-block: clamp(3.5rem, 8vw, 7.5rem); }
+.policy-hero .kicker > span { background: var(--copper); }
+.policy-hero h1 { font-size: clamp(3rem, 7vw, 6.25rem); }
+.policy-hero h1 + p { max-width: 38rem; margin-top: 1rem; color: #fffbeedb; }
+.policy-hero__inner > svg { width: clamp(5rem, 12vw, 10rem); height: auto; color: var(--copper); padding: clamp(1rem, 2.75vw, 2.5rem); border: 1px solid #cfaa7880; border-radius: 50%; }
+.policy-layout { display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5.25rem); align-items: start; max-width: 76rem; }
+.policy-sidebar { position: sticky; top: 1.5rem; }
+.policy-nav { padding: 1.15rem; border: 1px solid var(--line); background: var(--paper); }
+.policy-nav p, .policy-date { font-size: .7rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--wine); }
+.policy-nav ol { padding-left: 1.15rem; margin: .55rem 0 0; font-size: .84rem; }
+.policy-nav li { margin-left: .2rem; }
+.policy-nav a { display: inline-block; padding-block: .36rem; }
+.policy-nav a:hover { text-decoration: underline; text-underline-offset: .2rem; }
+.policy-date { margin-bottom: 1rem; }
+.policy-section { border-top: 1px solid var(--line); padding-block: clamp(1.45rem, 4vw, 2.5rem); }
+.policy-section:last-child { padding-bottom: 0; }
+.policy-section h2 { display: flex; align-items: baseline; gap: .65rem; font-size: clamp(1.55rem, 3vw, 2.5rem); text-wrap: initial; }
+.policy-section h2 span { font: 700 .68rem var(--sans); letter-spacing: .08em; color: var(--wine); }
+.policy-section p { margin-top: .85rem; color: var(--muted); }
+.policy-section a { color: var(--wine); font-weight: 700; text-decoration: underline; text-underline-offset: .18rem; overflow-wrap: anywhere; }
+.policy-section a svg { vertical-align: -.16em; }
+@media (max-width: 720px) { .policy-layout, .policy-hero__inner { grid-template-columns: 1fr; } .policy-sidebar { position: static; } .policy-hero__inner > svg { display: none; } }
