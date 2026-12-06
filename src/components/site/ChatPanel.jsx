@@ -6,6 +6,17 @@ import { prices, properties } from '../../data/site.js';
 
 const suggested = ['How do I book an inspection?', 'Where does CHIL operate?', 'Tell me about the farmland offer.'];
 
+function conversationalAnswer(question) {
+  const phrase = question.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  if (/^(?:(?:h(?:e*l+o+|i+|e+y+|iya)|good (?:morning|afternoon|evening))(?: (?:there|chil))?(?: how are you)?|how are you|help)$/.test(phrase)) {
+    return { text: 'Hi there! How can I help? You can ask about properties, inspections, our offices or the farmland offer.', suggest: true };
+  }
+  if (/^(?:thanks(?: a lot)?|thank you(?: very much)?|thx)$/.test(phrase)) {
+    return { text: 'You’re welcome! Let me know if you have another question about CHIL.' };
+  }
+  return null;
+}
+
 function knownAnswer(question) {
   if (/\b(?:inspection|site visit)\b/i.test(question)) return { text: 'Choose a property and a preferred date on our inspection form. Send the prepared message and wait for our team to confirm before travelling.', to: '/contact?mode=inspection#enquiry', label: 'Request an inspection' };
   if (/\b(?:offer|promo(?:tion)?|coronation|free acre)\b/i.test(question)) return { text: isCoronationOfferOpen() ? `Buy two acres of eligible farmland and get one free for ${prices.format(coronationOffer.price)} total, through ${offerEndDate}. Ask the team which plots qualify.` : 'The coronation farmland offer has ended. Browse our current listings or contact the team.', to: `/news#${coronationOffer.id}`, label: 'Read the announcement' };
@@ -38,7 +49,7 @@ export default function ChatPanel({ open, onClose }) {
     setValue('');
     setMessages(current => [...current, { text: question, visitor: true }].slice(-30));
     const local = /[^\s@]+@[^\s@]+\.[a-z]{2,}|(?:\+?\d[\s()-]*){8,}/i.test(question)
-      ? { text: 'Please remove phone numbers, email addresses or payment details before asking.' } : knownAnswer(question);
+      ? { text: 'Please remove phone numbers, email addresses or payment details before asking.' } : knownAnswer(question) ?? conversationalAnswer(question);
     if (local) { setMessages(current => [...current, local]); return; }
 
     setWaiting(true);
@@ -57,7 +68,7 @@ export default function ChatPanel({ open, onClose }) {
       {messages.map((message, index) => <div key={index} className={`chat-message${message.visitor ? ' chat-message--visitor' : ''}`}><span className="visually-hidden">{message.visitor ? 'You: ' : 'CHIL: '}</span>{message.ai && <small>AI reply</small>}<p>{message.text}</p>{message.to && <Link to={message.to} onClick={onClose}>{message.label}</Link>}</div>)}
       {waiting && <p className="chat-wait">Preparing a reply…</p>}
     </div>
-    {messages.length === 1 && <div className="chat-suggestions" aria-label="Suggested questions">{suggested.map(question => <button type="button" key={question} onClick={() => ask(question)}>{question}</button>)}</div>}
+    {(messages.length === 1 || messages.at(-1)?.suggest) && <div className="chat-suggestions" aria-label="Suggested questions">{suggested.map(question => <button type="button" key={question} onClick={() => ask(question)}>{question}</button>)}</div>}
     <form onSubmit={event => { event.preventDefault(); ask(value); }}>
       <label className="visually-hidden" htmlFor="chat-input">Ask a question</label><div className="chat-composer"><input ref={input} id="chat-input" value={value} onChange={event => setValue(event.target.value)} maxLength={400} placeholder="Ask about CHIL…" autoComplete="off" aria-describedby="chat-privacy" /><button type="submit" aria-label="Send question" disabled={waiting || !value.trim()}><RiArrowUpLine aria-hidden="true" /></button></div>
       <p id="chat-privacy">Questions needing AI may be sent to OpenAI. Don’t share personal or financial details. <Link to="/privacy-policy#website-chat" onClick={onClose}>Privacy</Link></p>

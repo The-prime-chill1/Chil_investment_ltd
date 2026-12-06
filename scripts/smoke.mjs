@@ -133,11 +133,18 @@ await withBrowser(async browser => {
   }
 
   await open('/reviews');
-  assert.equal(await evaluate(`document.querySelectorAll('.client-review small').length`), 6);
-  assert.match(await evaluate(`document.querySelector('#published-1').textContent`), /Adebayo Okonkwo/);
+  assert.match(await evaluate(`document.querySelector('#oladomeji-o-micheal').textContent`), /Mr\. Oladomeji O\. Micheal/);
+  assert.match(await evaluate(`document.querySelector('#charles-mavaulay').textContent`), /Charles Mavaulay/);
+  assert.equal(await evaluate(`document.querySelector('[id^="published-"]')`), null);
+  assert.equal(await evaluate(`document.querySelectorAll('#oladomeji-o-micheal blockquote, #charles-mavaulay blockquote, #oladomeji-o-micheal .review-stars, #charles-mavaulay .review-stars').length`), 0);
   assert.equal(await evaluate(`document.querySelector('#main-navigation a[href="/reviews"]')`), null);
   await evaluate(`document.querySelector('.chat-launcher').click()`);
   await until(`Boolean(document.querySelector('.chat-suggestions button'))`, 'Chat launcher');
+  await evaluate(`document.querySelector('#chat-input').focus()`);
+  await send('Input.insertText', { text: 'hllo 👋' });
+  await evaluate(`document.querySelector('.chat-panel form').requestSubmit()`);
+  await until(`document.querySelector('.chat-message:last-child p')?.textContent.startsWith('Hi there!')`, 'Misspelled greeting');
+  assert.equal(await evaluate(`performance.getEntriesByName(new URL('/api/chat', location.href).href).length`), 0);
   await evaluate(`document.querySelector('.chat-suggestions button').click()`);
   await until(`document.querySelector('.chat-log a')?.textContent === 'Request an inspection'`, 'Chat FAQ and inspection link');
   await evaluate(`document.querySelector('#chat-input').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);

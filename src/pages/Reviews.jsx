@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RiStarFill } from 'react-icons/ri';
 import { Action, Kicker, PageHeader } from '../components/site/UI.jsx';
-import { previousReviews } from '../data/reviews.js';
+import { featuredReviewers } from '../data/reviews.js';
 import { company } from '../data/site.js';
 import '../styles/reviews.css';
 
@@ -50,10 +50,12 @@ export default function Reviews() {
     <section className="section section--washed"><div className="shell reviews-layout">
       <div className="reviews-list">
         <Kicker>Client feedback</Kicker><h2>What clients say.</h2>
-        {[...reviews, ...previousReviews].map(review => <article className="client-review" id={review.id} key={review.id}>
-          <div className="client-review__meta"><span className="review-stars" role="img" aria-label={`${review.score} out of 5 stars`}>{scores.slice(0, review.score).map(score => <RiStarFill key={score} aria-hidden="true" />)}</span>{review.published ? <time dateTime={review.published}>{dates.format(new Date(review.published))}</time> : <small>Previously published · excerpt</small>}</div>
-          <blockquote>{review.quote}</blockquote><p><strong>{review.name}</strong></p>
-          {review.published && <a className="review-report" href={`mailto:${company.email}?subject=${encodeURIComponent('Report a website review')}&body=${encodeURIComponent(`Review ID: ${review.id}\nReason: `)}`}>Report this review</a>}
+        {[...reviews, ...featuredReviewers].map(review => <article className="client-review" id={review.id} key={review.id}>
+          {review.quote ? <>
+            <div className="client-review__meta">{review.score && <span className="review-stars" role="img" aria-label={`${review.score} out of 5 stars`}>{scores.slice(0, review.score).map(score => <RiStarFill key={score} aria-hidden="true" />)}</span>}{review.published && <time dateTime={review.published}>{dates.format(new Date(review.published))}</time>}</div>
+            <blockquote>{review.quote}</blockquote><p><strong>{review.name}</strong></p>
+            {review.published && <a className="review-report" href={`mailto:${company.email}?subject=${encodeURIComponent('Report a website review')}&body=${encodeURIComponent(`Review ID: ${review.id}\nReason: `)}`}>Report this review</a>}
+          </> : <><p><strong>{review.name}</strong></p><p className="client-review__meta">Review text not yet available.</p></>}
         </article>)}
       </div>
       <div className="reviews-panel" id="write-review"><Kicker>Share your experience</Kicker><h2>Write a review.</h2>
