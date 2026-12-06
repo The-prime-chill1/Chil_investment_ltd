@@ -8,6 +8,7 @@ import '../styles/reviews.css';
 
 const scores = [1, 2, 3, 4, 5];
 const dates = new Intl.DateTimeFormat('en-NG', { dateStyle: 'medium', timeZone: 'Africa/Lagos' });
+const refreshDelay = 15000;
 
 export default function Reviews() {
   const [reviews, setReviews] = useState([]);
@@ -16,15 +17,44 @@ export default function Reviews() {
   const [publishing, setPublishing] = useState(false);
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch('/api/reviews', { signal: controller.signal }).then(async response => {
-      if (!response.ok) throw new Error('Review retrieval failed');
-      const payload = await response.json();
-      setReviews(payload.reviews);
-      setAvailability(payload.canPublish ? 'ready' : 'unavailable');
-    }).catch(() => { if (!controller.signal.aborted) setAvailability('unavailable'); });
-    return () => controller.abort();
-  }, []);
+    if (publishing) return undefined;
+    let request;
+    let timer;
+    let stopped = false;
+
+    async function refresh() {
+      window.clearTimeout(timer);
+      if (document.hidden || request || stopped) return;
+      const controller = new AbortController();
+      request = controller;
+      const timeout = window.setTimeout(() => controller.abort(), 8000);
+      let retry = true;
+      try {
+        const response = await fetch('/api/reviews', { signal: controller.signal });
+        if (!response.ok) throw new Error('Review retrieval failed');
+        const payload = await response.json();
+        if (stopped) return;
+        setReviews(payload.reviews);
+        setAvailability(payload.canPublish ? 'ready' : 'unavailable');
+        retry = payload.canPublish;
+      } catch {
+        if (!stopped) setAvailability(current => current === 'loading' ? 'unavailable' : current);
+      } finally {
+        window.clearTimeout(timeout);
+        request = undefined;
+        if (retry && !document.hidden && !stopped) timer = window.setTimeout(refresh, refreshDelay);
+      }
+    }
+
+    document.addEventListener('visibilitychange', refresh);
+    refresh();
+    return () => {
+      stopped = true;
+      request?.abort();
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [publishing]);
 
   async function publishReview(event) {
     event.preventDefault();
@@ -40,7 +70,7 @@ export default function Reviews() {
       setReviews(current => [payload.review, ...current].slice(0, 100));
       form.reset();
       setNotice('Your review is now public and appears at the top of the list.');
-    } catch { setNotice('Your review could not be confirmed. Refresh this page before trying again.'); }
+    } catch { setNotice('Your review could not be confirmed. Check the list before trying again.'); }
     finally { setPublishing(false); }
   }
 
