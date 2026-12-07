@@ -28,7 +28,7 @@ const metadata = {
   '/projects': ['Projects & Developments', 'Explore the CHIL estate portfolio in Ibadan and Epe.', concepts.estate],
   '/contact': ['Contact & Inspections', 'Contact CHIL INVESTMENT LTD or request an inspection. Find our Lagos and Ibadan offices.', concepts.opening],
   '/news': ['News & Updates', 'Read company announcements, milestones and current offers from CHIL INVESTMENT LTD.', concepts.land],
-  '/reviews': ['Client Reviews', 'Read published client reviews or submit feedback about your experience with CHIL INVESTMENT LTD.', concepts.opening],
+  '/reviews': ['Client Reviews', 'Read featured client reviews or share your feedback privately with CHIL INVESTMENT LTD.', concepts.opening],
   '/privacy-policy': ['Privacy Policy', 'Learn how CHIL INVESTMENT LTD handles website enquiries, inspections and personal information.', concepts.opening],
   '/terms-of-use': ['Terms of Use', 'Learn how to use CHIL INVESTMENT LTD property listings, concept visuals and inspection enquiry tools.', concepts.opening],
 };

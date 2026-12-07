@@ -1,9 +1,16 @@
 import { ESTATES, FARMLANDS, PREMIUM_PROPERTY } from './index.js';
 
+const ukPhone = '+447564832492';
+
 export const company = {
   name: 'CHIL INVESTMENT LTD', url: 'https://chil-investment-ltd.vercel.app',
   tagline: 'SMART INVESTMENT. GREAT ROI.', founder: 'Lam Ta Ololade', email: 'chilinvestmentltd@gmail.com',
-  phones: ['+234 815 630 9666', '+234 806 470 2277', '+234 905 477 7770'], whatsapp: '2348156309666',
+  phones: ['+234 815 630 9666', '+234 806 470 2277', '+234 905 477 7770'],
+  contactChannels: [
+    { label: 'Channel 1 — UK', phone: ukPhone, note: 'Faster response' },
+    { label: 'Channel 2 — Nigeria', phone: '+2349011918904' },
+  ],
+  whatsapp: ukPhone.replace(/\D/g, ''),
   regions: ['Lagos', 'Ogun', 'Oyo'],
 };
 

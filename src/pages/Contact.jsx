@@ -61,9 +61,14 @@ export default function Contact() {
     <PageHeader label="Get in touch" title={<>Let’s talk <em>property.</em></>}>Ask about a listing, plan a site visit or speak with our team about your options.</PageHeader>
     <section className="section shell contact-grid" id="enquiry">
       <div className="contact-channels"><Kicker>Talk to our team</Kicker><h2>We’re here to help.</h2>
+        {company.contactChannels.map(({ label, phone, note }) => <a className="with-icon" href={phoneLink(phone)} key={phone}>
+          <RiPhoneLine aria-hidden="true" />
+          <span className="contact-line"><strong>{label}</strong><span>{phone}</span>{note && <small>{note}</small>}</span>
+        </a>)}
         <a href={`mailto:${company.email}`} className="with-icon"><RiMailLine aria-hidden="true" />{company.email}</a>
-        {company.phones.map(phone => <a href={phoneLink(phone)} className="with-icon" key={phone}><RiPhoneLine aria-hidden="true" />{phone}</a>)}
         <a className="with-icon" href={whatsappLink('Hello CHIL INVESTMENT LTD, I have a property enquiry.')} target="_blank" rel="noreferrer"><RiWhatsappLine aria-hidden="true" /> Chat on WhatsApp</a>
+        <p className="contact-other-lines">Other phone numbers</p>
+        {company.phones.map(phone => <a href={phoneLink(phone)} className="with-icon" key={phone}><RiPhoneLine aria-hidden="true" />{phone}</a>)}
         {!inspection && <Action to={`/contact?mode=inspection${selection}#enquiry`} variant="outline">Book an Inspection</Action>}
       </div>
       <div className="enquiry-panel">

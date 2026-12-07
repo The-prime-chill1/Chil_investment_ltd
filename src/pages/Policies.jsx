@@ -9,7 +9,7 @@ const updated = '2026-12-06';
 
 const privacy = {
   title: 'Privacy Policy',
-  intro: 'What happens to your information when you browse, prepare an enquiry, post a review or use chat.',
+  intro: 'What happens to your information when you browse, contact us or use chat.',
   icon: RiShieldCheckLine,
   sections: [
     { id: 'scope', title: 'Who this notice covers', body: <p>CHIL INVESTMENT LTD is responsible for personal information it handles through this website and the website contact channels. This notice covers browsing, enquiries, inspections, reviews and website chat. If you proceed with a purchase or other transaction, additional information may apply to that process.</p> },
@@ -27,11 +27,11 @@ const privacy = {
     </> },
     { id: 'sharing', title: 'When information may be shared', body: <p>Relevant CHIL staff use the information needed to handle your request. Service providers may process information to host the site or deliver your message. Information may also be disclosed where required by law. Where CHIL transfers personal data internationally, applicable data-protection requirements apply.</p> },
     { id: 'public-reviews', title: 'Public reviews', body: <>
-      <p>If you choose to publish a review, your rating, text, publication date and optional display name are saved using Upstash Redis and are visible to other visitors. Leaving the name blank displays “Anonymous”. We use short-lived technical identifiers to limit spam. We retain up to the newest 100 submissions on the site.</p>
+      <p>The site displays selected client reviews and does not accept public review submissions. You can share feedback privately through the <Link to="/contact#enquiry">contact page</Link>.</p>
       <p>Do not include contact details, financial information or anyone else’s personal information. You can report a review or ask to have yours removed by emailing <a href={privacyContact}>{company.email}</a>. Public content may already have been copied by other visitors.</p>
     </> },
     { id: 'website-chat', title: 'Website chat', body: <>
-      <p>Common questions can be answered from site information without contacting an AI provider. When AI replies are enabled, other questions are sent to OpenAI to generate an answer. The site does not save your full chat history; each AI request sends the individual question. The provider may retain limited service records under its own policies.</p>
+      <p>The website assistant answers common questions in your browser. The site does not send chat messages to a server or store them after you reload the site.</p>
       <p>Do not enter contact details, financial information or documents in chat. Use the contact page for private enquiries or anything that needs confirmation from a person.</p>
     </> },
     { id: 'your-rights', title: 'Your rights and how to contact us', body: <>
@@ -51,7 +51,7 @@ const terms = {
     { id: 'visuals', title: 'Illustrations and 3D concepts', body: <p>The cinematic journey and images labelled as architectural concepts are illustrative. They are not photographs of the listed properties or evidence of completed construction, exact boundaries, amenities or promised features. Ask the team for current site photographs and arrange an inspection if available.</p> },
     { id: 'inspections', title: 'Enquiries and inspections', body: <p>The website lets you prepare a WhatsApp or email draft. It does not collect a deposit, complete a purchase or confirm an appointment. Wait until a CHIL team member confirms the inspection date, time and location before travelling.</p> },
     { id: 'investment-risk', title: 'Investment information', body: <p>General investment information on this site is not a personal recommendation or a guarantee of returns. Property values and outcomes can change. Assess the costs, risks and suitability of a property for your circumstances before making a decision.</p> },
-    { id: 'reviews-and-chat', title: 'Public feedback and website chat', body: <p>Submit reviews based on your own experience. Reviews are public when submitted and reflect the author’s opinion. Do not post personal information, abusive content, spam or unverified investment performance claims. CHIL may remove content that breaches these terms. The website assistant can make mistakes; confirm important details directly with CHIL.</p> },
+    { id: 'reviews-and-chat', title: 'Client reviews and website chat', body: <p>Featured reviews reflect the authors’ opinions. To report a review or share private feedback, contact CHIL directly. The website assistant can make mistakes; confirm important details directly with CHIL.</p> },
     { id: 'terms-contact', title: 'Questions about these terms', body: <p>Contact us at <a href={`mailto:${company.email}`}>{company.email}</a>. For details about how we handle personal information, read the <Link to="/privacy-policy">Privacy Policy</Link>.</p> },
   ],
 };

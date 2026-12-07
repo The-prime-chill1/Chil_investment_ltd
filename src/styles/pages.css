@@ -137,6 +137,9 @@
 .contact-channels a:not(.action):hover { text-decoration: underline; }
 .contact-channels svg { color: var(--copper); }
 .contact-channels .action { margin-top: .4rem; }
+.contact-line { display: grid; }
+.contact-line small { color: var(--copper); }
+.contact-other-lines { margin-top: .4rem; font-size: .85rem; font-weight: 700; }
 .enquiry-panel { border: 1px solid var(--line); background: var(--washed); padding: clamp(1.1rem, 3.4vw, 2.8rem); }
 .enquiry-panel h2 { font-size: clamp(2rem, 4vw, 3.4rem); margin-block: 1.12rem; }
 .form-switch { display: flex; flex-wrap: wrap; gap: .55rem; }

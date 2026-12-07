@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { withBrowser } from './render-visuals.mjs';
 import { isCoronationOfferOpen } from '../src/data/promotions.js';
+import { featuredReviewers } from '../src/data/reviews.js';
 
 assert.equal(isCoronationOfferOpen(Date.parse('2027-04-01T23:59:59+01:00')), true);
 assert.equal(isCoronationOfferOpen(Date.parse('2027-04-02T00:00:00+01:00')), false);
@@ -106,11 +107,19 @@ await withBrowser(async browser => {
   })()`);
   assert.deepEqual(request, { rejectsInvalid: true, valid: true });
   await until('Boolean(document.querySelector(".handoff a"))', 'Inspection handoff');
-  assert.match(await evaluate('decodeURIComponent(document.querySelector(".handoff a").href)'), /Oluyole Elites City/);
+  const inspectionWhatsApp = await evaluate('document.querySelector(".handoff a").href');
+  assert.match(inspectionWhatsApp, /^https:\/\/wa\.me\/447564832492\?text=/);
+  assert.match(decodeURIComponent(inspectionWhatsApp), /Oluyole Elites City/);
   assert.match(await evaluate('document.querySelector(".handoff a[href^=mailto]").href'), /^mailto:chilinvestmentltd@gmail\.com/);
   assert.match(await evaluate(`document.querySelector('.handoff__draft p').textContent`), /Oluyole Elites City/);
   assert.equal(await evaluate(`document.querySelector('#enquiry-privacy a').getAttribute('href')`), '/privacy-policy#information');
-  assert.equal(await evaluate('document.querySelectorAll(".contact-channels a[href^=tel]").length'), 3);
+  const contactPhones = await evaluate(`Array.from(document.querySelectorAll('.contact-channels a[href^="tel:"]'), link => [link.getAttribute('href'), link.innerText.trim().replace(/\\s+/g, ' ')])`);
+  assert.deepEqual(contactPhones.map(([href]) => href), ['tel:+447564832492', 'tel:+2349011918904', 'tel:+2348156309666', 'tel:+2348064702277', 'tel:+2349054777770']);
+  assert.deepEqual(contactPhones.slice(0, 2).map(([, text]) => text), [
+    'Channel 1 — UK +447564832492 Faster response',
+    'Channel 2 — Nigeria +2349011918904',
+  ]);
+  assert.match(await evaluate(`document.querySelector('.contact-channels a[href*="wa.me"]').href`), /^https:\/\/wa\.me\/447564832492\?text=/);
   const credit = await evaluate(`(() => { const link = document.querySelector('.footer__bottom a[target="_blank"]'); return [link.parentElement.textContent, link.getAttribute('href'), link.target, link.rel]; })()`);
   assert.deepEqual(credit, ['Built & Powered by CHILL TECH LTD', 'https://chilltechltd.com', '_blank', 'noopener noreferrer']);
   assert.equal(await evaluate(`document.querySelectorAll('.offices a[href*="google.com/maps"]').length`), 2);
@@ -133,10 +142,9 @@ await withBrowser(async browser => {
   }
 
   await open('/reviews');
-  assert.match(await evaluate(`document.querySelector('#oladomeji-o-micheal').textContent`), /Mr\. Oladomeji O\. Micheal/);
-  assert.match(await evaluate(`document.querySelector('#charles-mavaulay').textContent`), /Charles Mavaulay/);
-  assert.equal(await evaluate(`document.querySelector('[id^="published-"]')`), null);
-  assert.equal(await evaluate(`document.querySelectorAll('#oladomeji-o-micheal blockquote, #charles-mavaulay blockquote, #oladomeji-o-micheal .review-stars, #charles-mavaulay .review-stars').length`), 0);
+  const reviewIds = await evaluate(`Array.from(document.querySelectorAll('.reviews-list .client-review'), review => review.id)`);
+  assert.deepEqual(reviewIds, featuredReviewers.map(review => review.id));
+  assert.equal(await evaluate(`document.querySelector('#write-review a').getAttribute('href')`), '/contact#enquiry');
   assert.equal(await evaluate(`document.querySelector('#main-navigation a[href="/reviews"]')`), null);
   await evaluate(`document.querySelector('.chat-launcher').click()`);
   await until(`Boolean(document.querySelector('.chat-suggestions button'))`, 'Chat launcher');
@@ -144,9 +152,13 @@ await withBrowser(async browser => {
   await send('Input.insertText', { text: 'hllo 👋' });
   await evaluate(`document.querySelector('.chat-panel form').requestSubmit()`);
   await until(`document.querySelector('.chat-message:last-child p')?.textContent.startsWith('Hi there!')`, 'Misspelled greeting');
-  assert.equal(await evaluate(`performance.getEntriesByName(new URL('/api/chat', location.href).href).length`), 0);
   await evaluate(`document.querySelector('.chat-suggestions button').click()`);
   await until(`document.querySelector('.chat-log a')?.textContent === 'Request an inspection'`, 'Chat FAQ and inspection link');
+  await evaluate(`document.querySelector('#chat-input').focus()`);
+  await send('Input.insertText', { text: 'Tell me about the moon.' });
+  await evaluate(`document.querySelector('.chat-panel form').requestSubmit()`);
+  await until(`document.querySelector('.chat-message:last-child a')?.getAttribute('href') === '/contact#enquiry'`, 'Chat contact fallback');
+  assert.equal(await evaluate(`performance.getEntriesByType('resource').filter(entry => entry.name.startsWith(location.origin + '/api/')).length`), 0);
   await evaluate(`document.querySelector('#chat-input').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
   await until(`document.querySelector('.chat-launcher').getAttribute('aria-expanded') === 'false'`, 'Keyboard chat closure');
 
